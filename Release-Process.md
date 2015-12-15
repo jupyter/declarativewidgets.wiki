@@ -27,7 +27,7 @@ git checkout -b 0.3.x
 
 git add .
 git commit -m 'Release 0.3.0'
-git tag 0.3.0
+git tag -a 0.3.0 -m 'Release 0.3.0'
 
 # do the release
 make release
@@ -38,6 +38,5 @@ make release
 git add .
 git commit -m 'Bump to 0.3.1.dev'
 
-git push origin 0.3.x
-git push origin 0.3.0
+git push origin 0.3.x --follow-tags
 ```
