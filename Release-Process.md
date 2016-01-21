@@ -20,6 +20,12 @@ To make a patch release on a major/minor branch (e.g., 0.3.0):
 ```
 git checkout -b 0.3.x
 
+# Make sure .travis.yml has branches set correctly
+branches:
+  only:
+    - 0.3.x
+    - /^0\.3\.[0-9]+$/
+
 # cherry-pick commits into the branch from master
 
 # edit _version.py to remove the trailing 'dev' token
