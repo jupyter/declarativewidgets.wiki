@@ -35,8 +35,8 @@ git add .
 git commit -m 'Release 0.3.0'
 git tag -a 0.3.0 -m 'Release 0.3.0'
 
-# do the release
-make release
+# do the release (automatically done by travisci on a tag)
+# to release manually do a `make release`
 
 # edit _version.py to bump to 0.3.1.dev
 # then ...
