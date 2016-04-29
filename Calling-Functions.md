@@ -42,4 +42,6 @@ There are several ways to invoke the function using the `urth-core-function` ele
 
 If the function defined in the kernel returns some value as part of its invocation, that value is available in the `result` property of the `urth-core-function` element. Typically, this property is used in a data binding and the value is visualized by some other element(s).
 
+The content of the `result` property depends on what value type is return by the function the element represents. Basic types are supported, but other more complex types can also be returned. For example, functions can return DataFrames (see [here](Connecting-to-data#format-of-the-data) for DataFrame serialization).
+
 For more detail information about the `urth-core-function` element, see the [api docs](http://jupyter-incubator.github.io/declarativewidgets/docs.html).
