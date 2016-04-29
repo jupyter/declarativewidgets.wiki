@@ -24,7 +24,7 @@ def someFunction(a,b,c):
 
 #### Connecting the element to the function
 
-The `urth-core-function` element needs to know what function defined in the kernel it is representing. This is done by setting the `ref` attribute to the name of the function. That gives the element enough information to find the function in the kernel and know what parameters it needs. In the example above, the element is representing the function `someFunction`.
+The `urth-core-function` element needs to know what function defined in the kernel it is representing. This is done by setting the `ref` property to the name of the function. That gives the element enough information to find the function in the kernel and know what parameters it needs. In the example above, the element is representing the function `someFunction`.
 
 #### Setting parameters
 
