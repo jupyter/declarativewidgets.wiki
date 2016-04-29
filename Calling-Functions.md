@@ -1,4 +1,4 @@
-Calling a function defined in the kernel is one of the core features of DeclarativeWidgets. These are arbitrary functions that are defined in the top level scope of the kernel, using any of the supported languages. For example, these functions can be used to: 
+Calling a function defined in the kernel by interacting with visual elements in the Notebook is one of the core features of DeclarativeWidgets. These are arbitrary functions that are defined in the top level scope of the kernel, using any of the supported languages. For example, these functions can be used to: 
 
 * process an HTML form
 * load data and make it available to the HTML
