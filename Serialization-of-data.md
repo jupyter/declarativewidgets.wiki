@@ -33,3 +33,24 @@ DataFrames from R, Pandas and Spark are serialized into the following structure:
 
 #### Extend Serialization
 
+##### Python
+In Python, custom serializer for unsupported types can be implemented right on the Notebook by subclassing `urth.util.serializers.BaseSerializer`. For example:
+
+```python
+class FooSerializer(urth.util.serializers.BaseSerializer):
+    @staticmethod
+    def klass():
+        return Foo
+
+    @staticmethod
+    def serialize(obj, **kwargs):
+        return obj.foo()
+
+```
+
+##### Scala
+In Scala, the only way to support custom types is to implement a `toString` method that returns a JSON String.
+
+##### R
+There is not currently a way to extend serialization.
+
