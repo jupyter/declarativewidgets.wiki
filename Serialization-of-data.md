@@ -31,6 +31,15 @@ DataFrames from R, Pandas and Spark are serialized into the following structure:
 }
 ```
 
+##### Other types
+Depending on the language, other types might have built-in serialization. Here is a list of them per language.
+
+> TODO: Turn into a table and add the serialization format
+
+* Python: Pandas Series, Matplotlib Figures
+* Scala: none
+* R: time series
+
 #### Extend Serialization
 
 ##### Python
