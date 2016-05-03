@@ -61,5 +61,35 @@ class FooSerializer(urth.util.serializers.BaseSerializer):
 In Scala, the only way to support custom types is to implement a `toString` method that returns a JSON String.
 
 ##### R
-There is not currently a way to extend serialization.
+In R, custom serializers for unsupported types can be implemented right on the Notebook by subclassing `Serializer ` and registering the serializer using the exposed `register_serializer` function. For example:
+
+```R
+Foo_Serializer <- R6Class(
+    'Foo_Serializer',
+    inherit = Serializer,
+    public = list(
+        klass = function() {
+            return ("Foo")
+        },
+        serialize = function(obj) {
+            return (obj$foo())
+        },
+        check_packages = function() {
+            tryCatch({
+                library(base)
+            }, error = function(e) {
+                return (False)
+            })
+            return (True)
+        },
+        initialize = function() {
+            #initialize must exists on this class
+        }
+    )
+)
+
+register_serializer(Foo_Serializer$new())
+
+```
+For a more detailed use case of custom R serialization please see our example [urth-r-widgets notebook](https://github.com/jupyter-incubator/declarativewidgets/blob/master/etc/notebooks/examples/urth-r-widgets.ipynb).  Examples of our builtin serializers can be found [here](https://github.com/jupyter-incubator/declarativewidgets/blob/master/kernel-r/declarativewidgets/R/serializers.r).
 
