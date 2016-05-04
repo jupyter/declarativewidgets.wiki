@@ -1,11 +1,16 @@
 # Jupyter Declarative Widgets
 
+DeclarativeWidgets provides a set of declarative elements that enables the creation of interactive areas on Jupyter Notebooks. This project benefits heavily from capabilities made available by the [ipywidgets](https://github.com/ipython/ipywidgets) extension. The diagram below shows a high-level picture of the components and their relationship to ipywidgets.
+
+[[images/components.png]]
+
+From top to bottom, declarative widgets provides two main sets of elements. These are discussed in more detail below. Some of this elements rely on two-way communication between the browser and the kernel. This communication channel is provided, largely in part, ipywidgets. ipywidgets provides a JavaScript WidgetModel that `urth-core-*` elements use to proxy and communicate with a kernel counterpart that inherits much of its capabilities from ipywidgets' Widget class.
 
 # Types of Elements
 There are 2 types of elements, standalone and hybrid. 
 
 #### Standalone elements
-A standalone element is just a regular WebComponent that can be used on a page and is fully functional with just HTML, JavaScript and CSS. This project uses Polymer as the framework for creating the web component elements and leverages much if its capabilities for wiring elements together. This project provide a set of standalone element for visualising data, but any compatible web component/Polymer element can be imported and used.
+A standalone element is just a regular WebComponent that can be used on a page and is fully functional with just HTML, JavaScript and CSS. This project uses Polymer as the framework for creating the web component elements and leverages much if its capabilities for wiring elements together. This project provide a set of standalone element for visualizing data, but any compatible web component/Polymer element can be imported and used.
 
 #### Hybrid elements
 A hybrid element is made up of a standalone element with a counterpart component that runs in the Kernel.
