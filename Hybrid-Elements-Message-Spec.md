@@ -1,16 +1,14 @@
 # !!! NEEDS UPDATING TO LATEST MESSAGES
 
+As explained earlier, DeclarativeWidgets contains a set of elements that are referred to as [Hybrid Elements](wiki#hybrid-elements) and are made up of both a Browser and a Kernel component. This document goes into detail about the communication messages between the 2 sides. By adhering to the following spec, Kernel can add support for DeclarativeWidgets.
 
-# Backend Message Spec for Declarative Widgets
+## Requirements
 
-The [comm protocol](https://ipython.org/ipython-doc/3/development/messaging.html) is used for communicating between the front-end and backend.
+The main requirement for supporting DeclarativeWidgets is for the Kernel to implement the [Comm Protocol](http://jupyter-client.readthedocs.io/en/latest/messaging.html#custom-messages). This serves as the backbone for 2-way communication between the Browser and the Kernel.
 
-The Declarative Widgets contain several 'core' widgets that require backend implementations. The following spec defines the `comm` message formats that backend implementations will receive from the front-end as input and must send as output. 
-
-By adhering to the spec, the backend widgets can be implemented in a new language.
 
 ## Widget Instantiation
-* The frontend sends a `comm_open` message on the `ipython.widget` channel containing a `widget_class` field:
+* The frontend sends a `comm_open` message on the `jupyter.widget` channel containing a `widget_class` field:
 
 		{
 			header: {
@@ -26,6 +24,8 @@ By adhering to the spec, the backend widgets can be implemented in a new languag
 				}
 			}
 		}
+
+Upon receiving this message, the handler for `target_name` must create the appropriate instance based on the content of `widget_class` and provide that instance with access to the `comm`.
 
 ## Function Widget
 
