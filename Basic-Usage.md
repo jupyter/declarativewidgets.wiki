@@ -63,11 +63,19 @@ DeclarativeWidgets provide a collection of elements and utilities that enable ac
 
 #### 3rd party elements
 
-One advantage of using Web Components and Polymer, is that the user can tap into the ecosystem of 3rd party elements and make those part of the Notebook. With the following snippet of HTML, the developer can download and install new components and then use them in the Notebook.
+One advantage of using Web Components and Polymer, is that the user can tap into the ecosystem of 3rd party elements and make those part of the Notebook. The Declarative Widgets framework provides a mechanism to easily install and import a web component into a notebook. With the following snippet of HTML in a cell, the developer can download and install new components and then use them in the Notebook.
 
-> TODO: Image of a link tag
+```
+%%html
+<link rel='import' href='urth_components/paper-slider/paper-slider.html'
+        is='urth-core-import' package='PolymerElements/paper-slider'>
+<paper-slider></paper-slider>
+```
 
-In many of the example, we leverage the collection of elements in the [Polymer catalog](https://elements.polymer-project.org/).
+The above code will first attempt to load `paper-slider.html`. If that fails,
+the specified `package` will be used with [bower](http://bower.io/) to download and install the web component on the server. The link `href` will then be requested again to load `paper-slider.html` and the related tag (`paper-slider` in this example) will render as is defined by the element.
+
+Any web component that can be installed by `bower install` may be included in a notebook through this mechanism. In many of the examples, we leverage the collection of elements in the [Polymer catalog](https://elements.polymer-project.org/).
 
 #### Functions and data
 
