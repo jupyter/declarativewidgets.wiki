@@ -1,9 +1,45 @@
 In DeclarativeWidgets, building interactive areas in the Jupyter Notebook is a combination of 
+* Initialization
 * HTML markup
 * [Polymer](https://www.polymer-project.org/1.0/) techniques for data binding
 * DeclarativeWidgets elements to visualize and connect to data and functions
 * 3rd party elements such as those in the [Polymer catalog](https://elements.polymer-project.org/)
 * Code and data in the kernel (Python, Scala, or R)
+
+#### Initializing the Declarative Widgets extension
+
+Before using the features provided by the Declarative Widgets extension in a
+notebook, the extension must first be initialized. The initialization process
+loads all dependencies and performs other required environment setup.
+Initialization is accomplished through a kernel specific API. Examples for each
+of the supported kernels is provided below. The initialization cell must precede
+the first cell in the notebook that makes use of Declarative Widgets features.
+
+##### Python Initialization
+
+```
+from urth import widgets
+
+widgets.init()
+```
+
+##### Scala Initialization
+
+```
+// modify to IP and Port of this notebook server
+%addjar http://localhost:8888/nbextensions/urth_widgets/urth-widgets.jar
+
+import urth.widgets._
+
+initWidgets
+```
+
+##### R Initialization
+
+```
+library("declarativewidgets")
+initWidgets()
+```
 
 #### HTML Markup
 In DeclarativeWidgets, interactive areas of the Jupyter Notebook are authored primarily through HTML. In Python and Toree kernels, the HTML can easily be done by using the `%%HTML` magic in a code cell.
