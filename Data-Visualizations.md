@@ -27,7 +27,7 @@ aDataFrame1 = pd.DataFrame([
 )
 ```
 
-Then, bind `aDataFrame1` to an `urth-core-dataframe` element, read here for more on how to use DataFrames. Now we can make use of this `urth-core-dataframe` to supply datarows and columns for a table visualization.
+Then, bind `aDataFrame1` to an `urth-core-dataframe` element, read [here](https://github.com/jupyter-incubator/declarativewidgets/wiki/Using-DataFrames) for more on how to use DataFrames. Now we can make use of this `urth-core-dataframe` to supply datarows and columns for a table visualization.
 
 ```
 %%html
@@ -36,4 +36,6 @@ Then, bind `aDataFrame1` to an `urth-core-dataframe` element, read here for more
     <urth-viz-table datarows="{{df.data}}" columns="{{df.columns}}"></urth-viz-table>
 </template>
 ```
-## Data Selection
+## Row Selection
+Declarative Widgets allow for user interactivity with the table or chart by directly clicking on a row in table, a bar in bar chart, or a slice in pie chart, etc. and save the selection into a property `selection`.
+By default, both table and chart allow single selection, to turn on multi selection, add attribute `multi-select`.
