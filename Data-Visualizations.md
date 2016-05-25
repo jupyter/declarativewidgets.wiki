@@ -9,9 +9,11 @@ To specify what kind of chart, an attribute maybe be specified, or the specific 
 
 ## Data Input
 ### Static JSON Data
-The following shows a simple way to create a bar chart with statis JSON data
+The following shows a simple way to create a bar chart with static JSON data
 ```
 %%html
 <urth-viz-bar xlabel="foo" ylabel="bar" datarows='[["a",8,5],["b",2,6],["c",5,7]]' columns='["Index","Series 1","Series 2"]'></urth-viz-bar>
 ```
 ### From urth-core-dataframe
+
+## Data Selection
