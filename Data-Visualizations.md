@@ -40,7 +40,7 @@ Then, bind `aDataFrame1` to an `urth-core-dataframe` element, read [here](https:
 Declarative Widgets allow for user interactivity with the table or chart by directly clicking on a row in table, a bar in bar chart, or a slice in pie chart, etc. and expose the corresponding data rows in an Array as the property `selection` or as key-value pairs if `selection-as-object` is specified.  Additional element-specific data is provided in the `selection-info` attribute.  By default, both table and chart allow single selection, to turn on multi selection for charts, add attribute `multi-select` which will return an Array of rows.
 
 ## Formatting
-To specify special formatting for a particular column of data, add a child `urth-viz-col` element.  The `type` and `format` pairs are passed to the underlying [`handsontable implemention`](https://github.com/handsontable/handsontable/wiki/options#column-options) for `urth-viz-table`.  For charts, types of `numeric` and `date` are supported, with format strings [used by `d3`](https://github.com/d3/d3/wiki/Formatting).
+To specify special formatting for a particular column of data, add a child `urth-viz-col` element.  The `type` and `format` pairs are passed to the underlying [`handsontable implemention`](https://github.com/handsontable/handsontable/wiki/options#column-options) for `urth-viz-table`.  For charts, types of `numeric` and `date` are supported, with format strings [used by `d3`](https://github.com/d3/d3/wiki/Formatting), for example:
 ```
 <urth-viz-chart id="c10" type="line"
    datarows='[["2015-01-01T12:00",8,5],["2015-03-01T12:00",2,6],["2015-04-01T12:00",5,7]]' 
