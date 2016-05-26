@@ -14,7 +14,10 @@ Both `urth-viz-table` and `urth-viz-chart` consume data in the same formats. The
 The following shows a simple way to create a bar chart with static JSON data. The same syntax can be applied for `urth-viz-table`.
 ```
 %%html
-<urth-viz-bar datarows='[["a",8,5],["b",2,6],["c",5,7]]' columns='["Index","Series 1","Series 2"]'></urth-viz-bar>
+<urth-viz-bar
+    datarows='[["a",8,5],["b",2,6],["c",5,7]]'
+    columns='["Index","Series 1","Series 2"]'>
+</urth-viz-bar>
 ```
 ### From urth-core-dataframe
 First, initialize a Pandas Dataframe:
@@ -32,8 +35,10 @@ Then, bind `aDataFrame1` to an `urth-core-dataframe` element, read [here](https:
 ```
 %%html
 <template is="dom-bind">
-    <urth-core-dataframe ref="aDataFrame1" value="{{df}}" auto></urth-core-dataframe>
-    <urth-viz-table datarows="{{df.data}}" columns="{{df.columns}}"></urth-viz-table>
+    <urth-core-dataframe ref="aDataFrame1" value="{{df}}" auto>
+    </urth-core-dataframe>
+    <urth-viz-table datarows="{{df.data}}" columns="{{df.columns}}">
+    </urth-viz-table>
 </template>
 ```
 ## Row Selection
