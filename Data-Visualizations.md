@@ -1,6 +1,6 @@
-To visualize static data or data from `urth-core-dataframe`, DeclarativeWidgets provide two visualization elements: `urth-viz-table` and `urth-viz-chart`.
+To visualize static data or data from `urth-core-dataframe`, DeclarativeWidgets provide multiple visualization elements: `urth-viz-table` and a collection of charts.
 
-To specify what kind of chart, an attribute maybe be specified, or the specific chart element could be used as well. For example, using `<urth-viz-chart type='bar'></urth-viz-chart>` is the same as using `<urth-viz-bar></urth-viz-bar>`. The chart types supported are:
+To specify what kind of chart, a the `type` attribute may be specified on `urth-viz-chart`, or the specific chart element could be used directly. For example, using `<urth-viz-chart type='bar'></urth-viz-chart>` is the same as using `<urth-viz-bar></urth-viz-bar>`. The chart types supported are:
 * area
 * bar
 * line
@@ -8,7 +8,7 @@ To specify what kind of chart, an attribute maybe be specified, or the specific 
 * scatter
 
 ## Data Input
-Both `urth-viz-table` and `urth-viz-chart` consume data in the same formats. They both have `datarows` and `columns` attributes to receive data.
+Both `urth-viz-table` and `urth-viz-chart` consume data in the same formats. They both have `datarows` and `columns` attributes to receive data.  `datarows` is specified as an Array of Arrays.  It is also valid to pass in a single row element without an enclosing Array.  This makes it easier to declaratively bind the data input to a single selection on another element.
 
 ### Static JSON Data
 The following shows a simple way to create a bar chart with static JSON data. The same syntax can be applied for `urth-viz-table`.
@@ -37,5 +37,15 @@ Then, bind `aDataFrame1` to an `urth-core-dataframe` element, read [here](https:
 </template>
 ```
 ## Row Selection
-Declarative Widgets allow for user interactivity with the table or chart by directly clicking on a row in table, a bar in bar chart, or a slice in pie chart, etc. and save the selection into a property `selection`.
-By default, both table and chart allow single selection, to turn on multi selection, add attribute `multi-select`.
+Declarative Widgets allow for user interactivity with the table or chart by directly clicking on a row in table, a bar in bar chart, or a slice in pie chart, etc. and expose the corresponding data rows in an Array as the property `selection` or as key-value pairs if `selection-as-object` is specified.  Additional element-specific data is provided in the `selection-info` attribute.  By default, both table and chart allow single selection, to turn on multi selection for charts, add attribute `multi-select` which will return an Array of rows.
+
+## Formatting
+To specify special formatting for a particular column of data, add a child `urth-viz-col` element.  The `type` and `format` pairs are passed to the underlying [`handsontable implemention`](https://github.com/handsontable/handsontable/wiki/options#column-options) for `urth-viz-table`.  For charts, types of `numeric` and `date` are supported, with format strings [used by `d3`](https://github.com/d3/d3/wiki/Formatting).
+```
+<urth-viz-chart id="c10" type="line"
+   datarows='[["2015-01-01T12:00",8,5],["2015-03-01T12:00",2,6],["2015-04-01T12:00",5,7]]' 
+   columns='["Index","Series 1","Series 2"]'>
+  <urth-viz-col index="0" type="date" format="%b %d"></urth-viz-col>
+  <urth-viz-col index="1" type="numeric" format="$,.2f"></urth-viz-col>
+</urth-viz-chart>
+```
