@@ -41,11 +41,19 @@ Then, bind `aDataFrame1` to an `urth-core-dataframe` element, read [here](https:
     </urth-viz-table>
 </template>
 ```
-## Row Selection
-Declarative Widgets allow for user interactivity with the table or chart by directly clicking on a row in table, a bar in bar chart, or a slice in pie chart, etc., exposing the corresponding data row in the property `selection`, as an Array by default or as key-value pairs if `selection-as-object` is specified.  Additional element-specific data is provided in the `selection-info` attribute, and the data row number is available in the `selection-index` attribute.  By default, both table and chart allow single selection. To turn on multi selection for charts, add attribute `multi-select`.  When multiple selections are enabled, `selection` will return an Array of rows.
 
-## Formatting
-To specify special formatting for a particular column of data, add a child `urth-viz-col` element.  The `type` and `format` pairs are passed to the underlying [`handsontable implemention`](https://github.com/handsontable/handsontable/wiki/options#column-options) for `urth-viz-table`.  For charts, types of `numeric` and `date` are supported, with format strings [used by `d3`](https://github.com/d3/d3/wiki/Formatting), for example:
+## Column Formatting
+To specify special formatting for a particular column of data, add a child `urth-viz-col` element.  
+
+For `urth-viz-table`, the `type` and `format` pairs are passed to the underlying [`handsontable implemention`](https://github.com/handsontable/handsontable/wiki/options#column-options).
+```
+<urth-viz-table datarows="{{ df.data }}" columns="{{ df.columns }}">
+        <urth-viz-col index="0" format="$0,0.0" type="numeric"></urth-viz-col>
+        <urth-viz-col index="1" format="$0,0.00" type="numeric"></urth-viz-col>
+</urth-viz-table>
+```
+
+For charts, types of `numeric` and `date` are supported, with format strings [used by `d3`](https://github.com/d3/d3/wiki/Formatting), for example:
 ```
 <urth-viz-chart id="c10" type="line"
    datarows='[["2015-01-01T12:00",8,5],["2015-03-01T12:00",2,6],["2015-04-01T12:00",5,7]]' 
@@ -54,3 +62,6 @@ To specify special formatting for a particular column of data, add a child `urth
   <urth-viz-col index="1" type="numeric" format="$,.2f"></urth-viz-col>
 </urth-viz-chart>
 ```
+
+## Row Selection
+Declarative Widgets allow for user interactivity with the table or chart by directly clicking on a row in table, a bar in bar chart, or a slice in pie chart, etc., exposing the corresponding data row in the property `selection`, as an Array by default or as key-value pairs if `selection-as-object` is specified.  Additional element-specific data is provided in the `selection-info` attribute, and the data row number is available in the `selection-index` attribute.  By default, both table and chart allow single selection. To turn on multi selection for charts, add attribute `multi-select`.  When multiple selections are enabled, `selection` will return an Array of rows.
