@@ -1,4 +1,4 @@
-To visualize static data or data from `urth-core-dataframe`, DeclarativeWidgets provide multiple visualization elements: `urth-viz-table` and a collection of charts.
+To visualize static data or data from `urth-core-dataframe`, DeclarativeWidgets provide multiple visualization elements: `urth-viz-table` and a collection of `urth-viz` charts.
 
 To specify what kind of chart, a the `type` attribute may be specified on `urth-viz-chart`, or the specific chart element could be used directly. For example, using `<urth-viz-chart type='bar'></urth-viz-chart>` is the same as using `<urth-viz-bar></urth-viz-bar>`. The chart types supported are:
 * area
@@ -8,7 +8,7 @@ To specify what kind of chart, a the `type` attribute may be specified on `urth-
 * scatter
 
 ## Data Input
-Both `urth-viz-table` and `urth-viz-chart` consume data in the same formats. They both have `datarows` and `columns` attributes to receive data.  `datarows` is specified as an Array of Arrays.  It is also valid to pass in a single row element without an enclosing Array.  This makes it easier to declaratively bind the data input to a single selection on another element.
+Both `urth-viz-table` and `urth-viz-chart` consume data in the same formats. They both have `datarows` and `columns` attributes to receive data.  `datarows` is specified as an Array of Arrays.  It is also valid to pass in a single row element without an enclosing Array.  This makes it easier to declaratively bind the data input to a single selection on another element, as seen in the example, below.
 
 ### Static JSON Data
 The following shows a simple way to create a bar chart with static JSON data. The same syntax can be applied for `urth-viz-table`.
@@ -30,7 +30,7 @@ aDataFrame1 = pd.DataFrame([
 )
 ```
 
-Then, bind `aDataFrame1` to an `urth-core-dataframe` element, read [here](https://github.com/jupyter-incubator/declarativewidgets/wiki/Using-DataFrames) for more on how to use DataFrames. Now we can make use of this `urth-core-dataframe` to supply datarows and columns for a table visualization.
+Then, bind `aDataFrame1` to an `urth-core-dataframe` element, see [Using DataFrames](https://github.com/jupyter-incubator/declarativewidgets/wiki/Using-DataFrames) for more on how to use DataFrames. Now we can make use of this `urth-core-dataframe` to supply datarows and columns for a table visualization.
 
 ```
 %%html
@@ -64,4 +64,4 @@ For charts, types of `numeric` and `date` are supported, with format strings [us
 ```
 
 ## Row Selection
-Declarative Widgets allow for user interactivity with the table or chart by directly clicking on a row in table, a bar in bar chart, or a slice in pie chart, etc., exposing the corresponding data row in the property `selection`, as an Array by default or as key-value pairs if `selection-as-object` is specified.  Additional element-specific data is provided in the `selection-info` attribute, and the data row number is available in the `selection-index` attribute.  By default, both table and chart allow single selection. To turn on multi selection for charts, add attribute `multi-select`.  When multiple selections are enabled, `selection` will return an Array of rows.
+Declarative Widgets allow for user interactivity with the table or chart by directly clicking on a row in table, a bar in bar chart, or a slice in pie chart, etc. The corresponding data row is exposed in the property `selection` as an Array, by default, or as key-value pairs if `selection-as-object` is specified.  Additional element-specific data is provided in the `selection-info` attribute, and the data row number is available in the `selection-index` attribute.  By default, both table and chart allow single selection. To turn on multi selection for charts, add attribute `multi-select`.  Where multiple selections are enabled, `selection` will return an Array of rows.
