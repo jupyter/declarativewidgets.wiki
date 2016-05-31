@@ -10,7 +10,7 @@ To specify what kind of chart, a the `type` attribute may be specified on `urth-
 ## Data Input
 Both `urth-viz-table` and `urth-viz-chart` consume data in the same formats. They both have `datarows` and `columns` attributes to receive data.  `datarows` is specified as an Array of Arrays.  It is also valid to pass in a single row element without an enclosing Array.  This makes it easier to declaratively bind the data input to a single selection on another element, as seen in the example, below.
 
-### Static JSON Data
+#### Static JSON Data
 The following shows a simple way to create a bar chart with static JSON data. The same syntax can be applied for `urth-viz-table`.
 ```
 %%html
@@ -19,7 +19,7 @@ The following shows a simple way to create a bar chart with static JSON data. Th
     columns='["Index","Series 1","Series 2"]'>
 </urth-viz-bar>
 ```
-### From urth-core-dataframe
+#### From urth-core-dataframe
 First, initialize a Pandas Dataframe:
 ```
 aDataFrame1 = pd.DataFrame([
@@ -68,14 +68,14 @@ Declarative Widgets allow for user interactivity with the table or chart by dire
 
 Additional element-specific data is provided in the `selection-info` attribute.
 
-### Multi Row Selection
+#### Multi Row Selection
 By default, both table and chart allow single row selection.
 
 To turn on multi selection for charts, add attribute `multi-select`.  Where multiple selections are enabled, `selection` will return an Array of rows. 
 
 Currently, we do not support multi row selection for `urth-viz-table`.
 
-### Selection Index
+#### Selection Index
 The data row index is available in the `selection-index` attribute. Using this attribute, you can bind a selection between 2 visualizations. For example, both of these bar chart and table below share the datarows and columns of aDataFrame1, and a selection-index: 
 ```
 <urth-core-dataframe ref="aDataFrame1" value="{{df}}" auto></urth-core-dataframe>
