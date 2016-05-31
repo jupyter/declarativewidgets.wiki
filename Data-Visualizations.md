@@ -78,8 +78,11 @@ Currently, we do not support multi row selection for `urth-viz-table`.
 #### Selection Index
 The data row index is available in the `selection-index` attribute. Using this attribute, you can bind a selection between 2 visualizations. For example, both of these bar chart and table below share the datarows and columns of aDataFrame1, and a selection-index: 
 ```
-<urth-core-dataframe ref="aDataFrame1" value="{{df}}" auto></urth-core-dataframe>
-<urth-viz-bar datarows="{{df.data}}" columns="{{df.columns}}" selection-index="{{selIndex}}"></urth-viz-bar>
-<urth-viz-table datarows="{{df.data}}" columns="{{df.columns}}" selection-index="{{selIndex}}"></urth-viz-table>
+%%html
+<template is="dom-bind">
+     <urth-core-dataframe ref="aDataFrame1" value="{{df}}" auto></urth-core-dataframe>
+     <urth-viz-bar datarows="{{df.data}}" columns="{{df.columns}}" selection-index="{{selIndex}}"></urth-viz-bar>
+     <urth-viz-table datarows="{{df.data}}" columns="{{df.columns}}" selection-index="{{selIndex}}"></urth-viz-table>
+</template>
 ```
 When user clicks on a bar in the bar chart to select it, the according row in table is highlighted using the information stored in `selIndex`, and vice versa, when a row in table is selected, the bar chart will highlight the right bars.
