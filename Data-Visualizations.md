@@ -64,4 +64,22 @@ For charts, types of `numeric` and `date` are supported, with format strings [us
 ```
 
 ## Row Selection
-Declarative Widgets allow for user interactivity with the table or chart by directly clicking on a row in table, a bar in bar chart, or a slice in pie chart, etc. The corresponding data row is exposed in the property `selection` as an Array, by default, or as key-value pairs if `selection-as-object` is specified.  Additional element-specific data is provided in the `selection-info` attribute, and the data row number is available in the `selection-index` attribute.  By default, both table and chart allow single selection. To turn on multi selection for charts, add attribute `multi-select`.  Where multiple selections are enabled, `selection` will return an Array of rows.
+Declarative Widgets allow for user interactivity with the table or chart by directly clicking on a row in table, a bar in bar chart, or a slice in pie chart, etc. The corresponding data row is exposed in the property `selection` as an Array, by default, or as key-value pairs if `selection-as-object` is specified.
+
+Additional element-specific data is provided in the `selection-info` attribute.
+
+### Multi Row Selection
+By default, both table and chart allow single row selection.
+
+To turn on multi selection for charts, add attribute `multi-select`.  Where multiple selections are enabled, `selection` will return an Array of rows. 
+
+Currently, we do not support multi row selection for `urth-viz-table`.
+
+### Selection Index
+The data row index is available in the `selection-index` attribute. Using this attribute, you can bind a selection between 2 visualizations. For example, both of these bar chart and table below share the datarows and columns of aDataFrame1, and a selection-index: 
+```
+<urth-core-dataframe ref="aDataFrame1" value="{{df}}" auto></urth-core-dataframe>
+<urth-viz-bar datarows="{{df.data}}" columns="{{df.columns}}" selection-index="{{selIndex}}"></urth-viz-bar>
+<urth-viz-table datarows="{{df.data}}" columns="{{df.columns}}" selection-index="{{selIndex}}"></urth-viz-table>
+```
+When user clicks on a bar in the bar chart to select it, the according row in table is highlighted using the information stored in `selIndex`, and vice versa, when a row in table is selected, the bar chart will highlight the right bars.
